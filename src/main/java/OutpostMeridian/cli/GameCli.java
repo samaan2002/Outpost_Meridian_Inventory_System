@@ -48,7 +48,7 @@ public class GameCli {
         System.out.println("2. Tilføje item");
         System.out.println("3. Fjern item");
         System.out.println("4. Søg og sortér");
-        System.out.println("5. Udstyr item");
+        //System.out.println("5. Udstyr item");
         System.out.println("6. Vis items");
         System.out.println("7. Gem inventory\n");
         System.out.println("0. Afslut");
@@ -76,7 +76,7 @@ public class GameCli {
                 break;
 
             case 5:
-                equipMenu();
+               // equipMenu();
                 break;
 
             case 6:

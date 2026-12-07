@@ -1,0 +1,123 @@
+package OutpostMeridian.facade;
+
+import OutpostMeridian.model.Inventory;
+import OutpostMeridian.model.InventorySlot;
+import OutpostMeridian.model.items.Item;
+import OutpostMeridian.service.InventoryService;
+
+import java.util.List;
+
+//Den her klasse videresender kald til InventoryService.
+public class GameFacade {
+
+    private Inventory inventory;
+    private InventoryService inventoryService;
+
+    public GameFacade(Inventory inventory, InventoryService inventoryService) {
+
+        this.inventory = inventory;
+        this.inventoryService = inventoryService;
+    }
+
+
+    public List<InventorySlot> getInventorySlots() {
+        return inventory.getSlots();
+    }
+
+    public List<Item> getAllDatabaseItems() {
+        return inventoryService.getAvailableItems();
+    }
+
+    public boolean addItem(int itemId, int amount) {
+
+        return inventoryService.addItem(
+                inventory,
+                itemId,
+                amount
+        );
+    }
+
+    public boolean removeItem(int slotIndex,
+                              int amount) {
+
+        return inventoryService.removeItem(
+                inventory,
+                slotIndex,
+                amount
+        );
+    }
+
+    public List<InventorySlot> searchItems(String keyword) {
+
+        return inventoryService.searchByName(
+                inventory,
+                keyword
+        );
+    }
+
+    public void sortInventory(String criteria) {
+
+        switch (criteria.toLowerCase()) {
+
+            case "name":
+                inventoryService.sortByName(inventory);
+                break;
+
+            case "weight":
+                inventoryService.sortByWeight(inventory);
+                break;
+
+            case "category":
+                inventoryService.sortByCategory(inventory);
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    public boolean upgradeSlots(int amount) {
+
+        return inventoryService.upgradeInventory(
+                inventory,
+                amount
+        );
+    }
+
+    public boolean equipItem(int slotIndex) {
+
+        return inventoryService.equipHandItem(
+                inventory,
+                slotIndex
+        );
+    }
+
+    public void unequipHands() {
+
+        inventoryService.unequipHands(
+                inventory
+        );
+    }
+
+    public void saveProgress() {
+
+        inventoryService.saveInventory(
+                inventory
+        );
+    }
+
+    public String getInventoryStatus() {
+
+        return "Credits: "
+                + inventory.getCredits()
+                + " | Vægt: "
+                + inventoryService.getCurrentWeight(inventory)
+                + "/"
+                + inventory.getMAX_WEIGHT()
+                + " kg"
+                + " | Åbne slots: "
+                + inventoryService.getUnlockedSlotsCount(inventory)
+                + "/"
+                + inventory.getMAX_SLOTS();
+    }
+}

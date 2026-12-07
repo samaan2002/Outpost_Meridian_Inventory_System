@@ -4,7 +4,9 @@ import OutpostMeridian.facade.GameFacade;
 import OutpostMeridian.model.Inventory;
 import OutpostMeridian.model.InventorySlot;
 import OutpostMeridian.model.items.Item;
+import OutpostMeridian.repository.ItemRepository;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -44,10 +46,11 @@ public class GameCli {
         System.out.println("\n====== OUTPOST MERIDIAN =====");
         System.out.println("1. Vis inventory");
         System.out.println("2. Tilføje item");
-        System.out.println("3. Fjern item0");
+        System.out.println("3. Fjern item");
         System.out.println("4. Søg og sortér");
         System.out.println("5. Udstyr item");
-        System.out.println("6. Gem inventory\n");
+        System.out.println("6. Vis items");
+        System.out.println("7. Gem inventory\n");
         System.out.println("0. Afslut");
         System.out.println();
     }
@@ -77,6 +80,10 @@ public class GameCli {
                 break;
 
             case 6:
+                showAllItems();
+                break;
+
+            case 7:
                 facade.saveProgress();
                 System.out.println("Inventory gemt.");
                 break;
@@ -117,6 +124,10 @@ public class GameCli {
 
         System.out.println("\n===== TILFØJ ITEM=====");
 
+        List<Item> items = facade.getAllDatabaseItems();
+        System.out.println("Antal items: " + items.size());
+
+
         for (Item item : facade.getAllDatabaseItems()) {
 
             System.out.println(
@@ -129,7 +140,7 @@ public class GameCli {
         System.out.print("Indtast item-id: ");
         int itemId = scanner.nextInt();
 
-        System.out.print("Indtast antal");
+        System.out.print("Indtast antal: ");
         int amount = scanner.nextInt();
 
         scanner.nextLine();
@@ -260,6 +271,28 @@ public class GameCli {
         } else {
 
             System.out.println("Kunne ikke udstyre.");
+        }
+    }
+
+    private void showAllItems() {
+
+        System.out.println("\n===== ALLE ITEMS =====");
+
+        List<Item> items = facade.getAllDatabaseItems();
+
+        if (items.isEmpty()) {
+
+            System.out.println("Ingen items fundet.");
+            return;
+        }
+
+        for (Item item : items) {
+
+            System.out.println(
+                    item.getId()
+                            + " | "
+                            + item.getDisplayDetails()
+            );
         }
     }
 }

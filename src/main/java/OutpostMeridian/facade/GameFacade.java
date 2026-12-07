@@ -25,6 +25,7 @@ public class GameFacade {
     }
 
     public List<Item> getAllDatabaseItems() {
+        System.out.println("Facade kaldt");
         return inventoryService.getAvailableItems();
     }
 

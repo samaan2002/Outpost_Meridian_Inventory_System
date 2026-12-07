@@ -27,7 +27,8 @@ public class InventoryService {
     }
 
     public List<Item> getAvailableItems() {
-        return availableItems;
+        System.out.println("Service kaldt");
+        return itemRepository.getAllItems();
     }
 
     public boolean addItem(Inventory inventory, int itemId, int amount) {

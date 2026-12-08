@@ -61,7 +61,7 @@ public class ItemRepository {
                                 handType = HandType.OFF_HAND;
                                 break;
 
-                            case "TWO_HAND":
+                            case "TWO_HANDED":
                                 handType = HandType.TWO_HANDED;
                                 break;
 

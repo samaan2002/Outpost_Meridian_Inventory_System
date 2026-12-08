@@ -24,8 +24,7 @@ public class GameCli {
         while (running) {
             printMainMenu();
             System.out.println("\nVælg en mulighed: ");
-            int choice = scanner.nextInt();
-            scanner.nextLine();
+            int choice = readInt();
 
             if (choice == 0) {
 
@@ -151,16 +150,11 @@ public class GameCli {
         System.out.println("\n===== TILFØJ ITEM=====");
         showAllItems();
 
-        //List<Item> items = facade.getAllDatabaseItems();
-        //System.out.println("Antal items: " + items.size());
-
         System.out.print("Indtast item-id: ");
-        int itemId = scanner.nextInt();
+        int itemId = readInt();
 
         System.out.print("Indtast antal: ");
-        int amount = scanner.nextInt();
-
-        scanner.nextLine();
+        int amount = readInt();
 
         if (facade.addItem(itemId, amount)) {
             System.out.println("Item tilføjet til inventory.");
@@ -174,12 +168,10 @@ public class GameCli {
         System.out.println("\n===== FJERN ITEM=====");
 
         System.out.print("Indtast slotnummer: ");
-        int slotIndex = scanner.nextInt();
+        int slotIndex = readInt();
 
         System.out.println("Indtast antal: ");
-        int amount = scanner.nextInt();
-
-        scanner.nextLine();
+        int amount = readInt();
 
         if (facade.removeItem(slotIndex, amount)) {
             System.out.println("Item fjernet fra inventory.");
@@ -194,12 +186,10 @@ public class GameCli {
         showInventory();
 
         System.out.println("Indtast slotnummer: ");
-        int slotNumber = scanner.nextInt();
+        int slotNumber = readInt();
 
         System.out.println("Indtast antal: ");
-        int amount = scanner.nextInt();
-
-        scanner.nextLine();
+        int amount = readInt();
 
         if (facade.sellItem(slotNumber, amount)) {
             System.out.println("Item solgt. Credits er tilføjet.");
@@ -218,8 +208,7 @@ public class GameCli {
 
         System.out.print("Indtast valg: ");
 
-        int choice = scanner.nextInt();
-        scanner.nextLine();
+        int choice = readInt();
 
         switch (choice) {
 
@@ -264,8 +253,7 @@ public class GameCli {
         System.out.println("\n===== UDSTYR ITEM=====");
 
         System.out.print("Indtast slotnummer: ");
-        int slotIndex = scanner.nextInt();
-        scanner.nextLine();
+        int slotIndex = readInt();
 
         boolean success = facade.equipItem(slotIndex);
 
@@ -304,9 +292,7 @@ public class GameCli {
     private void upgradeSlotsMenu() {
 
         System.out.println("Hvor mange slots vil du købe?: ");
-        int amount = scanner.nextInt();
-
-        scanner.nextLine();
+        int amount = readInt();
 
         if (facade.upgradeSlots(amount)) {
 
@@ -315,6 +301,33 @@ public class GameCli {
         } else {
 
             System.out.println("Kunne ikke opgradere slots.");
+        }
+    }
+
+    private int readInt() {
+
+        while (true) {
+
+            try {
+                int value =
+                        Integer.parseInt(
+                        scanner.nextLine()
+                );
+
+                if (value < 0 ) {
+
+                    System.out.println("Tallet må ikke være negativ.");
+
+                    continue;
+                }
+                return value;
+
+            } catch (NumberFormatException e) {
+
+                System.out.println(
+                        "Indtast venligt et gyldigt heltal."
+                );
+            }
         }
     }
 }

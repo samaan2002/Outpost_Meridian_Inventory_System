@@ -32,6 +32,10 @@ public class InventoryService {
 
     public boolean addItem(Inventory inventory, int itemId, int amount) {
 
+        if (amount <= 0) {
+            return false;
+        }
+
         Item item = itemRepository.getItemById(itemId);
 
         if (item == null) {
@@ -198,6 +202,16 @@ public class InventoryService {
 
     public boolean upgradeInventory(Inventory inventory,
                                     int extraSlots) {
+        if (extraSlots <= 0) {
+            return false;
+        }
+
+        if (getUnlockedSlotsCount(inventory)
+                + extraSlots
+                > inventory.getMAX_SLOTS()) {
+
+            return false;
+        }
 
         final int SLOT_PRICE = 100;
 
@@ -222,7 +236,7 @@ public class InventoryService {
                 }
             }
         }
-        return unlockedSlots > 0;
+        return false;
     }
 
     public List<InventorySlot> searchByName(Inventory inventory,
@@ -334,11 +348,6 @@ public class InventoryService {
 
     public boolean equipHandItem(Inventory inventory,
                                  int slotIndex) {
-
-        if (slotIndex < 0 ||
-                slotIndex >= inventory.getSlots().size()) {
-            return false;
-        }
 
         InventorySlot slot =
                 findSlot(inventory, slotIndex);

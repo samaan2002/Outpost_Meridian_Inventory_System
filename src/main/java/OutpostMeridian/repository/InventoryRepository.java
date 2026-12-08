@@ -114,7 +114,8 @@ public class InventoryRepository {
 
                     Item item = itemRepository.getItemById(itemId);
                     if (item != null && slotIndex < inventory.getSlots().size()) {
-                        InventorySlot slot = inventory.getSlots().get(slotIndex);
+                        InventorySlot slot =
+                                inventory.getSlots().get(slotIndex -1);
                         slot.setItem(item);
                         slot.setQuantity(quantity);
                     }

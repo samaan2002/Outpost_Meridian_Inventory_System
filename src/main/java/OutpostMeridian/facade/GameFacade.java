@@ -124,4 +124,5 @@ public class GameFacade {
     public boolean sellItem(int slotNumber, int amount) {
         return inventoryService.sellItem(inventory, slotNumber, amount);
     }
+
 }

@@ -15,6 +15,7 @@ public class Main {
        DatabaseConnection db = new DatabaseConnection();
 
        ItemRepository itemRepository = new ItemRepository(db);
+
        InventoryRepository inventoryRepository =
                new InventoryRepository(db, itemRepository);
 
@@ -22,6 +23,9 @@ public class Main {
                new InventoryService(itemRepository,inventoryRepository);
 
        Inventory inventory = new Inventory();
+
+       inventoryService.loadInventory(inventory);
+
        GameFacade facade = new GameFacade(inventory, inventoryService);
 
        GameCli cli = new GameCli(facade);

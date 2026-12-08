@@ -1,3 +1,5 @@
+package OutpostMeridian;
+
 import OutpostMeridian.cli.GameCli;
 import OutpostMeridian.config.DatabaseConnection;
 import OutpostMeridian.facade.GameFacade;
@@ -10,28 +12,19 @@ import OutpostMeridian.service.InventoryService;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
    public static void main(String[] args) {
-
        DatabaseConnection db = new DatabaseConnection();
 
        ItemRepository itemRepository = new ItemRepository(db);
-
        InventoryRepository inventoryRepository =
-               new InventoryRepository(db,
-                       itemRepository);
+               new InventoryRepository(db, itemRepository);
 
        InventoryService inventoryService =
-               new InventoryService(itemRepository,
-                       inventoryRepository);
+               new InventoryService(itemRepository,inventoryRepository);
 
        Inventory inventory = new Inventory();
-
-       GameFacade facade = new GameFacade(
-               inventory,
-               inventoryService
-       );
+       GameFacade facade = new GameFacade(inventory, inventoryService);
 
        GameCli cli = new GameCli(facade);
-
        cli.start();
 
     }

@@ -34,6 +34,10 @@ public class Inventory {
       return credits;
    }
 
+   public void setCredits(int credits) {
+      this.credits = credits;
+   }
+
    public void addCredits(int amount) {
       if (amount > 0) {
          credits += amount;

@@ -27,7 +27,6 @@ public class InventoryService {
     }
 
     public List<Item> getAvailableItems() {
-        System.out.println("Service kaldt");
         return itemRepository.getAllItems();
     }
 
@@ -99,7 +98,12 @@ public class InventoryService {
                               int amount) {
 
         InventorySlot slot =
-                inventory.getSlots().get(slotIndex);
+                findSlot(inventory, slotIndex);
+
+        if (slot == null) {
+            return false;
+        }
+
         //slot er tømt.
         if (slot.isEmpty()) {
             return false;
@@ -121,6 +125,47 @@ public class InventoryService {
         }
         return true;
     }
+
+    public boolean sellItem(
+            Inventory inventory,
+            int slotNumber,
+            int amount) {
+
+        InventorySlot slot =
+                findSlot(inventory, slotNumber);
+
+        if (slot == null) {
+            return false;
+        }
+
+        if (slot.isEmpty()) {
+            return false;
+        }
+
+        if (amount <= 0){
+            return false;
+        }
+
+        if (amount > slot.getQuantity()) {
+            return false;
+        }
+
+        Item item = slot.getItem();
+
+        int creditsEarned = item.getValue() * amount;
+
+        inventory.addCredits(creditsEarned);
+
+        if (amount == slot.getQuantity()) {
+            slot.clear();
+        } else {
+            slot.setQuantity(
+                    slot.getQuantity() - amount
+            );
+        }
+        return true;
+    }
+
 
     public double getCurrentWeight(Inventory inventory) {
 
@@ -296,7 +341,11 @@ public class InventoryService {
         }
 
         InventorySlot slot =
-                inventory.getSlots().get(slotIndex);
+                findSlot(inventory, slotIndex);
+
+        if (slot == null) {
+            return false;
+        }
 
         if (slot.isEmpty()) {
             return false;
@@ -342,8 +391,20 @@ public class InventoryService {
     }
 
     public void loadInventory(Inventory inventory) {
-
         inventoryRepository.loadInventory(inventory);
+    }
+
+    private InventorySlot findSlot(
+            Inventory inventory,
+            int slotNumber) {
+
+        for (InventorySlot slot : inventory.getSlots()) {
+
+            if (slot.getSlotIndex() == slotNumber) {
+                return slot;
+            }
+        }
+        return null;
     }
 
 }

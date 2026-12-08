@@ -11,8 +11,8 @@ public class InventorySlot {
 
     public InventorySlot(int slotIndex, Item item, int quantity, boolean isUnlocked) {
         this.slotIndex = slotIndex;
-        this.item = null;
-        this.quantity = 0;
+        this.item = item;
+        this.quantity = quantity;
         this.isUnlocked = isUnlocked;
     }
 

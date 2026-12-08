@@ -25,7 +25,6 @@ public class GameFacade {
     }
 
     public List<Item> getAllDatabaseItems() {
-        System.out.println("Facade kaldt");
         return inventoryService.getAvailableItems();
     }
 
@@ -120,5 +119,9 @@ public class GameFacade {
                 + inventoryService.getUnlockedSlotsCount(inventory)
                 + "/"
                 + inventory.getMAX_SLOTS();
+    }
+
+    public boolean sellItem(int slotNumber, int amount) {
+        return inventoryService.sellItem(inventory, slotNumber, amount);
     }
 }

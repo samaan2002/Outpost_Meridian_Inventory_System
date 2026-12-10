@@ -19,7 +19,7 @@ public class GameCli {
 
     public void start() {
         boolean running = true;
-        System.out.println("=== VELKOMMEN TIL OUTPOST MERIDIAN INVENTORY ===");
+        System.out.println("\n=== VELKOMMEN TIL OUTPOST MERIDIAN INVENTORY ===");
 
         while (running) {
             printMainMenu();
@@ -131,7 +131,7 @@ public class GameCli {
                 continue;
             }
 
-            System.out.println("Slot " + slot.getSlotIndex() + ": ");
+            System.out.print("Slot " + slot.getSlotIndex() + ": ");
 
             if (slot.isEmpty()) {
                 System.out.println("[Tom]");
@@ -251,6 +251,8 @@ public class GameCli {
     private void equipMenu() {
 
         System.out.println("\n===== UDSTYR ITEM=====");
+
+        showInventory();
 
         System.out.print("Indtast slotnummer: ");
         int slotIndex = readInt();

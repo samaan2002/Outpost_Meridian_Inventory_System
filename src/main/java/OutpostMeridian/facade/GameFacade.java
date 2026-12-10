@@ -108,17 +108,23 @@ public class GameFacade {
 
     public String getInventoryStatus() {
 
-        return "Credits: "
-                + inventory.getCredits()
-                + " | Vægt: "
-                + inventoryService.getCurrentWeight(inventory)
-                + "/"
-                + inventory.getMAX_WEIGHT()
-                + " kg"
-                + " | Åbne slots: "
-                + inventoryService.getUnlockedSlotsCount(inventory)
-                + "/"
-                + inventory.getMAX_SLOTS();
+        double currentWeight = inventoryService.getCurrentWeight(inventory);
+        int unlockedSlots = inventoryService.getUnlockedSlotsCount(inventory);
+
+        String mainHandName = "Tom";
+        if (inventory.getMainHand() != null) {
+            mainHandName = inventory.getMainHand().getName();
+        }
+
+        String offHandName = "Tom";
+        if (inventory.getOffHand() != null) {
+            offHandName = inventory.getOffHand().getName();
+        }
+        return "Credits: " + inventory.getCredits()
+                + " | Vægt: " + currentWeight + " / " + inventory.getMAX_WEIGHT() + " kg"
+                + " | Åbne slots: " + unlockedSlots + "/" + inventory.getMAX_SLOTS()
+                + " | Main Hand: " + mainHandName
+                + " | Off-Hand: " + offHandName;
     }
 
     public boolean sellItem(int slotNumber, int amount) {

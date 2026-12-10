@@ -349,8 +349,7 @@ public class InventoryService {
     public boolean equipHandItem(Inventory inventory,
                                  int slotIndex) {
 
-        InventorySlot slot =
-                findSlot(inventory, slotIndex);
+        InventorySlot slot = findSlot(inventory, slotIndex);
 
         if (slot == null) {
             return false;

@@ -92,11 +92,20 @@ public class GameFacade {
         );
     }
 
+    //for afmontér begge hænder:
     public void unequipHands() {
 
-        inventoryService.unequipHands(
-                inventory
-        );
+        inventoryService.unequipHands(inventory);
+    }
+    //for afmontér Main_Hand:
+    public void unequipMainHand() {
+
+        inventoryService.unequipMainHand(inventory);
+    }
+    //for at afmontér Off_Hand:
+    public void unequipOffHand() {
+
+        inventoryService.unequipOffHand(inventory);
     }
 
     public void saveProgress() {

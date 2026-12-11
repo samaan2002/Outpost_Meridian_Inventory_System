@@ -73,7 +73,8 @@ public class GameCli {
                 System.out.println("Inventory gemt.");
                 break;
 
-            default: System.out.println("Ugyldigt valg.");
+            default:
+                System.out.println("Ugyldigt valg.");
         }
     }
 
@@ -250,22 +251,61 @@ public class GameCli {
 
     private void equipMenu() {
 
-        System.out.println("\n===== UDSTYR ITEM=====");
-
         showInventory();
 
-        System.out.print("Indtast slotnummer: ");
-        int slotIndex = readInt();
+        System.out.println("\n===== UDSTYR ITEM=====");
+        System.out.println("1. Udstyr item");
+        System.out.println("2. Afmontér Main Hand");
+        System.out.println("3. Afmontér Off Hand");
+        System.out.println("4. Afmontér alt");
 
-        boolean success = facade.equipItem(slotIndex);
+        int choice = readInt();
 
-        if (success) {
+        switch (choice) {
 
-            System.out.println("Item udstyret.");
-        } else {
+            case 1:
+                System.out.print("Indtast slotnummer: ");
 
-            System.out.println("Kunne ikke udstyre.");
+                int slotNumber = readInt();
+
+                if (facade.equipItem(slotNumber)) {
+                    System.out.println("Item udstyret.");
+                } else {
+                    System.out.println("Kunne ikke udstyre item.");
+                }
+                break;
+
+            case 2:
+
+                facade.unequipMainHand();
+
+                System.out.println(
+                        "Main Hand blev afmonteret."
+                );
+                break;
+
+            case 3:
+
+                facade.unequipOffHand();
+
+                System.out.println(
+                        "Off Hand blev afmonteret."
+                );
+                break;
+
+            case 4:
+
+                facade.unequipHands();
+
+                System.out.println(
+                        "Alt udstyr blev afmonteret."
+                );
+                break;
+
+            default:
+                System.out.println("Ugyldigt valg.");
         }
+
     }
 
     private void printSearchResults(
@@ -281,12 +321,12 @@ public class GameCli {
 
             System.out.println(
                     "Slot "
-                    + slot.getSlotIndex()
-                    + " | "
-                    + slot.getItem()
+                            + slot.getSlotIndex()
+                            + " | "
+                            + slot.getItem()
                             .getDisplayDetails()
-                    + " | Antal: "
-                    + slot.getQuantity()
+                            + " | Antal: "
+                            + slot.getQuantity()
             );
         }
     }
@@ -313,10 +353,10 @@ public class GameCli {
             try {
                 int value =
                         Integer.parseInt(
-                        scanner.nextLine()
-                );
+                                scanner.nextLine()
+                        );
 
-                if (value < 0 ) {
+                if (value < 0) {
 
                     System.out.println("Tallet må ikke være negativ.");
 
